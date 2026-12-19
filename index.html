@@ -1,1 +1,162 @@
 
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn BD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:linear-gradient(135deg,#064fc4,#00a878);color:white;padding:25px 20px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+.container{padding:16px;padding-bottom:90px}
+.card{background:white;padding:18px;border-radius:16px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
+.balance{background:linear-gradient(135deg,#087cda,#00a878);color:white}
+.balance h2{font-size:32px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{text-align:center;background:white;padding:20px 8px;border-radius:15px;box-shadow:0 3px 12px #0001}
+.item span{font-size:30px}
+.item h3{font-size:15px}
+button{border:0;background:#087bdc;color:white;padding:11px 17px;border-radius:9px;font-size:14px;cursor:pointer}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:9px;font-size:15px}
+.page{display:none}
+.page.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 3px;box-shadow:0 -3px 12px #0001}
+.nav button{background:white;color:#344054;padding:8px 5px;font-size:12px}
+.nav button.active{color:#087bdc;font-weight:bold}
+h2{font-size:21px}
+.small{font-size:13px;color:#777}
+footer{text-align:center;padding:20px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💰 Earn BD</h1>
+<p id="welcome">বাংলাদেশের অনলাইন আর্নিং প্ল্যাটফর্ম</p>
+</header>
+
+<div class="container">
+
+<section id="home" class="page active">
+<div class="card balance">
+<p>আমার ব্যালেন্স / My Balance</p>
+<h2>৳ <span id="balance">0.00</span></h2>
+<p>আপনার অ্যাকাউন্টে স্বাগতম!</p>
+</div>
+
+<div class="grid">
+<div class="item"><span>🎁</span><h3>Daily Bonus</h3><button onclick="show('bonus')">Open</button></div>
+<div class="item"><span>📋</span><h3>Daily Tasks</h3><button onclick="show('tasks')">Open</button></div>
+<div class="item"><span>👥</span><h3>Refer & Earn</h3><button onclick="show('refer')">Open</button></div>
+<div class="item"><span>💳</span><h3>Withdraw</h3><button onclick="show('withdraw')">Open</button></div>
+</div>
+
+<div class="card">
+<h3>🌟 Earn BD সম্পর্কে</h3>
+<p>Earn BD একটি অনলাইন আর্নিং অ্যাপের প্রাথমিক সংস্করণ। নতুন ফিচার ধীরে ধীরে যুক্ত হবে।</p>
+</div>
+</section>
+
+<section id="bonus" class="page">
+<div class="card">
+<h2>🎁 Daily Bonus</h2>
+<p>প্রতিদিনের বোনাস ফিচার।</p>
+<button onclick="alert('বোনাস সার্ভার চালু হলে পাওয়া যাবে।')">Claim Bonus</button>
+</div>
+</section>
+
+<section id="tasks" class="page">
+<div class="card">
+<h2>📋 Daily Tasks</h2>
+<p>এখানে প্রতিদিনের কাজ দেখা যাবে।</p>
+<p class="small">কাজ ও পুরস্কার এখনো সার্ভারের সঙ্গে যুক্ত হয়নি।</p>
+</div>
+</section>
+
+<section id="refer" class="page">
+<div class="card">
+<h2>👥 Refer & Earn</h2>
+<p>বন্ধুদের আমন্ত্রণ জানান।</p>
+<input id="refcode" value="EARNBD2026" readonly>
+<button onclick="copyRef()">Copy Referral Code</button>
+</div>
+</section>
+
+<section id="withdraw" class="page">
+<div class="card">
+<h2>💳 Withdraw Request</h2>
+<label>পেমেন্ট মাধ্যম</label>
+<select id="method">
+<option>bKash</option>
+<option>Nagad</option>
+</select>
+<label>মোবাইল নম্বর</label>
+<input id="phone" placeholder="01XXXXXXXXX">
+<label>টাকার পরিমাণ</label>
+<input id="amount" type="number" placeholder="টাকার পরিমাণ">
+<button onclick="requestWithdraw()">Submit Request</button>
+<p class="small">এটি শুধু ফর্মের ডেমো। আসল টাকা পাঠানো বা উত্তোলন চালু নেই।</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<div class="card">
+<h2>👤 My Profile</h2>
+<label>আপনার নাম</label>
+<input id="username" placeholder="আপনার নাম">
+<label>ইমেইল</label>
+<input id="email" type="email" placeholder="আপনার ইমেইল">
+<button onclick="saveProfile()">Save Profile</button>
+</div>
+</section>
+
+</div>
+
+<div class="nav">
+<button class="active" onclick="show('home',this)">🏠<br>Home</button>
+<button onclick="show('tasks',this)">📋<br>Tasks</button>
+<button onclick="show('refer',this)">👥<br>Refer</button>
+<button onclick="show('withdraw',this)">💳<br>Withdraw</button>
+<button onclick="show('profile',this)">👤<br>Profile</button>
+</div>
+
+<footer>Earn BD © 2026</footer>
+
+<script>
+function show(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+}
+function copyRef(){
+ let code=document.getElementById('refcode').value;
+ if(navigator.clipboard){
+ navigator.clipboard.writeText(code).then(()=>alert('কোড কপি হয়েছে'));
+ }else{alert(code);}
+}
+function requestWithdraw(){
+ let phone=document.getElementById('phone').value;
+ let amount=Number(document.getElementById('amount').value);
+ if(!/^01[0-9]{9}$/.test(phone)){
+ alert('সঠিক মোবাইল নম্বর দিন');return;
+ }
+ if(amount<=0){alert('সঠিক টাকার পরিমাণ দিন');return;}
+ alert('ডেমো: ফর্মটি পূরণ হয়েছে। আসল উত্তোলন এখনো চালু নয়।');
+}
+function saveProfile(){
+ let name=document.getElementById('username').value;
+ if(!name){alert('নাম লিখুন');return;}
+ localStorage.setItem('earnBDname',name);
+ alert('প্রোফাইল এই ডিভাইসে সংরক্ষিত হয়েছে');
+}
+let savedName=localStorage.getItem('earnBDname');
+if(savedName){document.getElementById('username').value=savedName;}
+</script>
+
+</body>
+</html>
