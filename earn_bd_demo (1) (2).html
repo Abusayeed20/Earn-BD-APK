@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b16">
+<title>Earn BD — Demo</title>
+<style>
+:root{--bg:#071b16;--panel:#102820;--panel2:#17372c;--green:#31d18a;--mint:#a5f3cf;--muted:#a8c5b7;--gold:#ffd36a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071b16,#0b261d 55%,#071b16);color:#f4fff8;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:480px;margin:auto;min-height:100vh;padding:18px 16px 90px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 0 22px}
+.brand{display:flex;gap:10px;align-items:center;font-size:21px;font-weight:800;letter-spacing:.2px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#42e69b,#159b68);display:grid;place-items:center;color:#062116;font-weight:900;font-size:22px}
+button{border:0;cursor:pointer;font:inherit}.lang{background:#17372c;color:#dfffee;border:1px solid #315c49;border-radius:12px;padding:9px 12px}
+h1{font-size:25px;margin:0 0 5px}.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.balance{background:linear-gradient(135deg,#1eb978,#08784f);border-radius:24px;padding:20px;box-shadow:0 14px 35px #0005;margin-bottom:18px}
+.balance small{color:#e1fff0}.amount{font-size:34px;font-weight:850;margin:7px 0 2px}.points{font-size:13px;color:#d5ffea}
+.note{font-size:12px;color:#e4ffef;margin-top:12px;opacity:.9}
+.section-title{font-size:17px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{background:var(--panel);border:1px solid #234638;border-radius:18px;padding:15px;min-height:124px;text-align:left;color:#fff}
+.tile .emoji{font-size:25px;display:block;margin-bottom:9px}.tile b{display:block;font-size:15px}.tile span:last-child{font-size:12px;color:var(--muted)}
+.tile:active,.action:active{transform:scale(.98)}
+.banner{margin-top:16px;padding:16px;border-radius:18px;background:#182f27;border:1px solid #355747}
+.banner b{display:block;margin-bottom:5px}.banner p{margin:0;color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid #234638;border-radius:18px;padding:16px;margin-top:14px}
+.action{background:var(--green);color:#062116;font-weight:800;padding:11px 15px;border-radius:12px;margin-top:12px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;justify-content:space-around;background:#091c16f2;border-top:1px solid #234638;padding:11px 4px calc(11px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+nav button{background:none;color:#a8c5b7;font-size:11px;display:grid;gap:4px;justify-items:center}nav button.active{color:var(--green)}nav strong{font-size:19px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px}.dialog{width:min(420px,100%);background:#102820;border:1px solid #37624f;border-radius:20px;padding:20px}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);font-size:14px;line-height:1.5}.close{float:right;background:#234638;color:white;border-radius:9px;padding:6px 10px}
+input{width:100%;padding:12px;border-radius:11px;border:1px solid #426956;background:#071b16;color:white;margin:8px 0}
+footer{font-size:11px;color:#91ad9f;text-align:center;margin:24px 0 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">E</div><span>Earn BD</span></div><button class="lang" id="langBtn">বাংলা / EN</button></header>
+<main id="content">
+<h1 id="welcome">স্বাগতম!</h1><p class="sub" id="subtitle">কাজ শিখুন, নিরাপদে পুরস্কার সংগ্রহ করুন।</p>
+<section class="balance"><small id="balanceLabel">আপনার ডেমো ব্যালেন্স</small><div class="amount"><span id="points">0</span> <span style="font-size:18px">PTS</span></div><div class="points" id="balanceHint">এগুলো পরীক্ষামূলক পয়েন্ট, টাকা নয়।</div><div class="note" id="balanceNote">বাস্তব পেমেন্ট চালু নেই।</div></section>
+<h2 class="section-title" id="waysTitle">পয়েন্ট সংগ্রহের বিভাগ</h2>
+<div class="grid">
+<button class="tile" data-kind="video"><span class="emoji">▶️</span><b id="videoTitle">ভিডিও</b><span id="videoDesc">ডেমো ভিডিও টাস্ক</span></button>
+<button class="tile" data-kind="task"><span class="emoji">📋</span><b id="taskTitle">ছোট কাজ</b><span id="taskDesc">সহজ কাজের তালিকা</span></button>
+<button class="tile" data-kind="game"><span class="emoji">🎮</span><b id="gameTitle">গেম</b><span id="gameDesc">মজার কুইজ</span></button>
+<button class="tile" data-kind="ad"><span class="emoji">📺</span><b id="adTitle">বিজ্ঞাপন</b><span id="adDesc">ডেমো বিজ্ঞাপন বিভাগ</span></button>
+<button class="tile" data-kind="refer"><span class="emoji">🤝</span><b id="referTitle">বন্ধুকে আমন্ত্রণ</b><span id="referDesc">রেফারেল ফিচার (ডেমো)</span></button>
+<button class="tile" data-kind="daily"><span class="emoji">🎁</span><b id="dailyTitle">দৈনিক বোনাস</b><span id="dailyDesc">প্রতিদিনের ডেমো চেক-ইন</span></button>
+</div>
+<div class="banner"><b id="bannerTitle">Earn BD — Work • Play • Learn</b><p id="bannerText">এটি একটি প্রাথমিক ডেমো। কোনো কাজ বা বিজ্ঞাপন থেকে বাস্তব টাকা দেওয়া হয় না।</p></div>
+<section class="panel"><b id="walletTitle">ওয়ালেট</b><p class="sub" id="walletText">ডেমো পয়েন্টের হিসাব এখানে দেখা যাবে।</p><button class="action" id="historyBtn">পয়েন্টের ইতিহাস</button></section>
+<footer id="footerText">নিরাপত্তা: OTP, অ্যাকাউন্ট, বিজ্ঞাপন ও পেমেন্ট চালুর আগে সার্ভার এবং যাচাইকৃত সেবা যুক্ত করতে হবে।</footer>
+</main>
+</div>
+<nav>
+<button class="active"><strong>⌂</strong><span id="navHome">হোম</span></button>
+<button id="navWallet"><strong>▣</strong><span id="navWalletText">ওয়ালেট</span></button>
+<button id="navRewards"><strong>★</strong><span id="navRewardsText">পুরস্কার</span></button>
+<button id="navRefer"><strong>♧</strong><span id="navReferText">রেফার</span></button>
+<button id="navProfile"><strong>●</strong><span id="navProfileText">প্রোফাইল</span></button>
+</nav>
+<div class="modal" id="modal"><div class="dialog"><button class="close" id="close">✕</button><h2 id="modalTitle">ডেমো</h2><p id="modalText"></p><button class="action" id="modalAction">ঠিক আছে</button></div></div>
+<script>
+let points=0, english=false;
+const copy={
+bn:{welcome:"স্বাগতম!",subtitle:"কাজ শিখুন, নিরাপদে পুরস্কার সংগ্রহ করুন।",balance:"আপনার ডেমো ব্যালেন্স",hint:"এগুলো পরীক্ষামূলক পয়েন্ট, টাকা নয়।",note:"বাস্তব পেমেন্ট চালু নেই।",ways:"পয়েন্ট সংগ্রহের বিভাগ",video:"ভিডিও",videoD:"ডেমো ভিডিও টাস্ক",task:"ছোট কাজ",taskD:"সহজ কাজের তালিকা",game:"গেম",gameD:"মজার কুইজ",ad:"বিজ্ঞাপন",adD:"ডেমো বিজ্ঞাপন বিভাগ",refer:"বন্ধুকে আমন্ত্রণ",referD:"রেফারেল ফিচার (ডেমো)",daily:"দৈনিক বোনাস",dailyD:"প্রতিদিনের ডেমো চেক-ইন",banner:"Earn BD — Work • Play • Learn",bannerT:"এটি একটি প্রাথমিক ডেমো। কোনো কাজ বা বিজ্ঞাপন থেকে বাস্তব টাকা দেওয়া হয় না।",wallet:"ওয়ালেট",walletT:"ডেমো পয়েন্টের হিসাব এখানে দেখা যাবে।",history:"পয়েন্টের ইতিহাস",footer:"নিরাপত্তা: OTP, অ্যাকাউন্ট, বিজ্ঞাপন ও পেমেন্ট চালুর আগে সার্ভার এবং যাচাইকৃত সেবা যুক্ত করতে হবে।",nav:["হোম","ওয়ালেট","পুরস্কার","রেফার","প্রোফাইল"],ok:"ঠিক আছে",demo:"ডেমো ফিচার",demoText:"এই ফিচারটি এখন শুধু নমুনা হিসেবে দেখানো হয়েছে। বাস্তব কাজ, বিজ্ঞাপন, রেফারেল বা টাকা তোলার জন্য যাচাইকৃত ব্যাকএন্ড ও সেবা দরকার।",earn:"ডেমো পয়েন্ট যোগ হয়েছে!"}
+,en:{welcome:"Welcome!",subtitle:"Learn, complete tasks and explore rewards safely.",balance:"Your demo balance",hint:"These are test points, not money.",note:"Real payments are not enabled.",ways:"Explore earning sections",video:"Videos",videoD:"Sample video task",task:"Small tasks",taskD:"Simple task list",game:"Games",gameD:"Fun quiz",ad:"Ads",adD:"Demo ads section",refer:"Invite friends",referD:"Referral feature (demo)",daily:"Daily bonus",dailyD:"Daily demo check-in",banner:"Earn BD — Work • Play • Learn",bannerT:"This is an early demo. No real money is paid for tasks or ads.",wallet:"Wallet",walletT:"Your demo point activity will appear here.",history:"Point history",footer:"Safety: verified services and a secure backend are required before enabling accounts, ads or payments.",nav:["Home","Wallet","Rewards","Refer","Profile"],ok:"OK",demo:"Demo feature",demoText:"This feature is a preview only. Real tasks, ads, referrals or withdrawals require a verified backend and service providers.",earn:"Demo points added!"}
+};
+function setText(id,val){document.getElementById(id).textContent=val}
+function render(){let c=english?copy.en:copy.bn;["welcome","subtitle"].forEach((id,i)=>setText(id,c[id]));setText("balanceLabel",c.balance);setText("points",points);setText("balanceHint",c.hint);setText("balanceNote",c.note);setText("waysTitle",c.ways);
+[["videoTitle","video"],["videoDesc","videoD"],["taskTitle","task"],["taskDesc","taskD"],["gameTitle","game"],["gameDesc","gameD"],["adTitle","ad"],["adDesc","adD"],["referTitle","refer"],["referDesc","referD"],["dailyTitle","daily"],["dailyDesc","dailyD"],["bannerTitle","banner"],["bannerText","bannerT"],["walletTitle","wallet"],["walletText","walletT"],["historyBtn","history"],["footerText","footer"]].forEach(([id,k])=>setText(id,c[k]));
+["navHome","navWalletText","navRewardsText","navReferText","navProfileText"].forEach((id,i)=>setText(id,c.nav[i]));setText("langBtn",english?"বাংলা / EN":"বাংলা / EN")}
+function show(title,msg,action){setText("modalTitle",title);setText("modalText",msg);setText("modalAction",action|| (english?copy.en.ok:copy.bn.ok));document.getElementById("modal").style.display="flex"}
+document.getElementById("langBtn").onclick=()=>{english=!english;render()};
+document.querySelectorAll(".tile").forEach(btn=>btn.onclick=()=>{let c=english?copy.en:copy.bn;let kind=btn.dataset.kind;if(kind==="daily"){points+=5;render();show(c.earn,english?"5 demo points were added. They have no cash value.":"৫টি ডেমো পয়েন্ট যোগ হয়েছে। এগুলোর নগদ মূল্য নেই।",c.ok)}else show(c.demo,c.demoText,c.ok)});
+document.getElementById("historyBtn").onclick=()=>{let c=english?copy.en:copy.bn;show(c.history,english?`Demo balance: ${points} points. No cash value.`:`ডেমো ব্যালেন্স: ${points} পয়েন্ট। নগদ মূল্য নেই।`,c.ok)};
+document.getElementById("close").onclick=()=>document.getElementById("modal").style.display="none";
+document.getElementById("modalAction").onclick=()=>document.getElementById("modal").style.display="none";
+["navWallet","navRewards","navRefer","navProfile"].forEach(id=>document.getElementById(id).onclick=()=>{let c=english?copy.en:copy.bn;show(c.demo,c.demoText,c.ok)});
+render();
+</script>
+</body></html>
